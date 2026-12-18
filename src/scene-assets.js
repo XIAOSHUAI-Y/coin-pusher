@@ -6,7 +6,8 @@ export {SCENE_TEXTURES};
 /** 素材请求与 WASM 初始化并行；同一资源复用一次请求，ready 包含裁切和材质应用。 */
 export class SceneAssets {
   constructor(onProgress = () => {}, loader = new THREE.TextureLoader()) {
-    this.loader=loader;this.onProgress=onProgress;this.images=new Map();this.pending=[];this.loaded=0;
+    // 贴图都是同源资源：不设置 crossOrigin，让预加载、CSS 与纹理请求共用同一份缓存，避免同图下载两次。
+    this.loader=loader;this.loader.crossOrigin=undefined;this.onProgress=onProgress;this.images=new Map();this.pending=[];this.loaded=0;
   }
   get(url) {
     if(!this.images.has(url)){

@@ -713,7 +713,8 @@ try {
   bindFeedbackReview();
   bindComparison();
   if(checkpoint||document.hidden)openMenu();else persistGame();
-  unlockAudio();updateAudioIndicators();
+  // 音频在首次手势后才初始化：避免开局就下载 1.4MB 音频素材，占用首屏带宽。
+  updateAudioIndicators();
   updateUI();
   startup.readyMs=performance.now();
   bootReady=true;
