@@ -297,7 +297,7 @@ export class View {
     this.spinHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:this.haloMap,color:0xffc433,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));this.spinHalo.position.z=.22;this.spinHalo.scale.set(1.75,.85,1);this.spin.add(this.spinHalo);
     this.buildScreen();
   }
-  /** 背板屏幕：3×3 九宫格画布纹理，替代原八格转盘；素材用现有 webp 与新画的魔术师头像。 */
+  /** 背板屏幕：3×3 九宫格画布纹理；六个符号统一用方案 A 金辉浮雕图标（见 assets/magic-icons/sheet.html）。 */
   buildScreen() {
     this.screen=new THREE.Group();this.screen.position.set(0,4.2,-2.97);this.scene.add(this.screen);
     const map=texture(()=>{},SCREEN_WIDTH,SCREEN_HEIGHT);
@@ -305,9 +305,9 @@ export class View {
     this.screenImages={};
     const face=new THREE.Mesh(new THREE.PlaneGeometry(6.4,4.8),new THREE.MeshBasicMaterial({map,transparent:true,toneMapped:false,depthWrite:false}));
     face.position.z=.13;this.screen.add(face);
-    // 四张现成素材照旧由 SceneAssets 并行加载；币面图来自金属图集，加载完成后补进 screenImages。
-    for(const [id,url] of [['chest','./assets/jackpot-chest-v1.webp'],['token','./assets/railway-token-v1.webp'],['wheel','./assets/prize-wheel-v2.webp'],['wing','./assets/wing-enamel-v2.webp']]){
-      this.assets.load(url,img=>{this.screenImages[id]=img.image;this.redrawScreen();this.invalidate();});
+    // 六个符号图标由 SceneAssets 并行加载，加载完成后补进 screenImages 并重绘。
+    for(const id of ['magician','coin','chest','token','wheel','wing']){
+      this.assets.load(`./assets/magic-icon-${id}.webp`,img=>{this.screenImages[id]=img.image;this.redrawScreen();this.invalidate();});
     }
     this.screenSignature='';this.redrawScreen();
   }
@@ -514,14 +514,13 @@ export class View {
   }
   redrawScreen(){
     if(!this.screenMap)return;
-    this.screenImages.coin=this.coinFaceImage;
     drawMagicScreen(this.screenMap.image,{screen:this.game.screen,job:this.game.rewardJob,time:this.game.time,images:this.screenImages});
     this.screenMap.needsUpdate=true;
   }
   loadMetalArt(){
     this.assets.load('./assets/metal-surfaces-v2.webp',atlas=>{
       atlas.encoding=THREE.sRGBEncoding;atlas.generateMipmaps=true;atlas.minFilter=THREE.LinearMipmapLinearFilter;atlas.anisotropy=Math.min(4,this.renderer.capabilities.getMaxAnisotropy());
-      const coinMap=coinFaceTexture(atlas,atlas.anisotropy);this.coinFaceImage=coinMap.image;this.redrawScreen();
+      const coinMap=coinFaceTexture(atlas,atlas.anisotropy);this.coinFaceImage=coinMap.image;
       const face=this.coinMaterials[0];face.map=coinMap;face.color.setRGB(1,1,1);face.metalness=.62;face.roughness=.28;face.envMapIntensity=1.15;face.needsUpdate=true;
       const steel=steelTexture(atlas);this.materials.chute.map=steel;this.materials.chute.needsUpdate=true;this.materials.floor.map=steel;this.materials.floor.color.setRGB(.95,.96,.98);this.materials.floor.metalness=EXPERIENCE.look?.50:.70;this.materials.floor.roughness=EXPERIENCE.look?.39:.23;this.materials.floor.envMapIntensity=1.25;this.materials.floor.needsUpdate=true;
       if(this.engineBoiler){const canvas=document.createElement('canvas');canvas.width=canvas.height=512;const image=atlas.image;canvas.getContext('2d').drawImage(image,image.width*.505,image.height*.505,image.width*.49,image.height*.49,0,0,512,512);

@@ -30,12 +30,15 @@ test('已穿入侧槽的币即使移入正面收集槽也保持流失身份',()=
  c.body.position.set(0,-1.215,CONFIG.front+.4);g.step();step(g,1);assert.equal(g.won,0);assert.equal(g.lost,1);assert.equal(g.stats.sideLost,1);g.world.free();
 });
 test('普通币和奖励币共享开口规则，门外经过保持无奖',()=>{
- const g=new Game({seed:0,layoutSeed:42}),x=spinPosition(g.time,g.gatePhase),clearance=CONFIG.gateHalfWidth;
+ // 每次命中会进入奖励锁定，三个来源各用独立对局验证同一套开口规则。
  for(const source of['normal','bonus','train']){
+  const g=new Game({seed:0,layoutSeed:42}),x=spinPosition(g.time,g.gatePhase),clearance=CONFIG.gateHalfWidth;
   const c=g.addCoin(x,CONFIG.gateY-.01,CONFIG.boardZ,{source});g.crossSpin(c);g.crossSpin(c);
+  for(const side of[-1,1]){const outside=g.addCoin(x+side*(clearance+.01),CONFIG.gateY-.01,CONFIG.boardZ);g.crossSpin(outside);}
+  assert.equal(g.stats.spinsAccepted,1,source);assert.equal(g.spinQueue.length,1);
+  assert.equal(g.stats[source==='normal'?'normalHits':'rewardHits'],1,source);
+  g.world.free();
  }
- for(const side of[-1,1]){const c=g.addCoin(x+side*(clearance+.01),CONFIG.gateY-.01,CONFIG.boardZ);g.crossSpin(c);}
- assert.equal(g.stats.spinsAccepted,3);assert.equal(g.stats.normalHits,1);assert.equal(g.stats.rewardHits,2);assert.equal(g.spinQueue.length,3);g.world.free();
 });
 test('两侧漏斗真实向外下倾，硬币接触后向机壳侧面滑落并只计流失',()=>{
  for(const side of[-1,1]){

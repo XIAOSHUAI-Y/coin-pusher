@@ -216,8 +216,10 @@ export class Game {
   outletPose(ahead=0){return outletPose(this.outletTime+(this.outletPaused?0:ahead),this.phase);}
   /** 整局运行时切换出币口，推板、列车和奖励继续使用各自的正常时钟。 */
   toggleOutlet(){if(this.paused)return false;this.outletPaused=!this.outletPaused;return true;}
+  /** 奖励发放期：待开奖或待出币期间锁定投币与中奖判定，避免奖励币与补投币互相滚出新奖。 */
+  get rewardLocked(){return !!(this.rewardJob||this.spinQueue.length||this.cheatQueue.length);}
   drop() {
-    if (this.paused || (!this.infiniteCoins && this.balance < 1) || this.time - this.lastDrop < CONFIG.cooldown - 1e-8) return false;
+    if (this.paused || this.rewardLocked || (!this.infiniteCoins && this.balance < 1) || this.time - this.lastDrop < CONFIG.cooldown - 1e-8) return false;
     if(this.infiniteCoins)this.cheatFreeDrops++;else this.balance--;
     this.spent++; this.lastDrop = this.time;
     // 每投 10 枚让一个符号基础分 +1、每 100 枚让四个奖池各 +1；开心三十秒期间投币立即返币。
@@ -337,6 +339,8 @@ export class Game {
   /** 只认可从上向下穿过净开口的币；擦到金属侧柱会先被真实碰撞偏转。 */
   crossSpin(coin,crossing={...coin.body.position,time:this.time}) {
     if(coin.spinChecked||!crossing)return;
+    // 奖励发放期间经过中奖孔的币不计入命中，也不排队开奖。
+    if(this.rewardLocked){coin.spinChecked=true;return;}
     const source=coin.source==='normal'?'normal':'reward';
     // 经过高度线与命中分别记录；未命中的反弹币仍可再次真实穿入口。
     if(!coin.spinPassed){coin.spinPassed=true;this.stats[source+'Passed']++;}
@@ -463,6 +467,6 @@ export class Game {
     // 钱包归零后观察三个推板周期；结果入口保留模拟，晚到硬币仍能使钱包恢复。
     const canRestart=!this.infiniteCoins&&this.balance===0&&this.time-this.lastProgress>=CONFIG.period*3&&!this.pendingWallet.length&&!this.rewardJob&&!this.spinQueue.length&&!this.cheatQueue.length&&!this.hasIncomingCoins();
     let active=0,feeding=0;for(const coin of this.coins){if(coin.body.sleepState!==CANNON.Body.SLEEPING)active++;if(coin.feeding)feeding++;}
-    return { time: this.time, outletTime:this.outletTime,outletPaused:this.outletPaused,balance: this.balance, won: this.won, spent: this.spent, lost: this.lost, infiniteCoins:this.infiniteCoins,cheatAdded:this.cheatAdded,cheatFreeDrops:this.cheatFreeDrops,cheatPending:this.cheatQueue.length,coins: this.coins.length, active, aim: this.aim, canRestart, paused: this.paused, walletPending: this.pendingWallet.length, metrics: { ...this.metrics }, stats:{...this.stats}, spinBatch:{...this.spinBatch}, spinPending:this.spinQueue.length,spinOutstanding:this.stats.spinsAccepted-this.stats.spinsDrawn,spinDrawing:this.rewardJob?.stage==='screen'?1:0, rewardStage:this.rewardJob?.stage??null, rewardRemaining:this.rewardJob?.remaining??0, rewardIssued:this.rewardIssued, station:this.station, cargo:this.trainCargo.reduce((n,car)=>n+car.length,0), feeding };
+    return { time: this.time, outletTime:this.outletTime,outletPaused:this.outletPaused,balance: this.balance, won: this.won, spent: this.spent, lost: this.lost, infiniteCoins:this.infiniteCoins,cheatAdded:this.cheatAdded,cheatFreeDrops:this.cheatFreeDrops,cheatPending:this.cheatQueue.length,coins: this.coins.length, active, aim: this.aim, canRestart, paused: this.paused, walletPending: this.pendingWallet.length, metrics: { ...this.metrics }, stats:{...this.stats}, spinBatch:{...this.spinBatch}, spinPending:this.spinQueue.length,spinOutstanding:this.stats.spinsAccepted-this.stats.spinsDrawn,spinDrawing:this.rewardJob?.stage==='screen'?1:0, rewardStage:this.rewardJob?.stage??null, rewardLocked:this.rewardLocked, rewardRemaining:this.rewardJob?.remaining??0, rewardIssued:this.rewardIssued, station:this.station, cargo:this.trainCargo.reduce((n,car)=>n+car.length,0), feeding };
   }
 }

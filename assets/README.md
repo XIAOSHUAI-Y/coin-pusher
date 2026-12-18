@@ -28,6 +28,13 @@ Use case: product-mockup. Asset type: one production texture atlas for the surfa
 - `midnight-railway.wav`：原创 104 BPM、16 小节、36.9 秒立体声循环音乐，22050 Hz PCM；无外部采样。配器为柔和键盘、拨弦低音、轻主旋律与刷鼓，游戏中低音量播放。
 - 乐曲的音符、和弦和合成音色完整源代码在 `tools/compose-music.mjs`，运行 `node tools/compose-music.mjs` 可重现该 WAV。
 
+## 大魔术师符号图标（方案 A · 金辉浮雕）
+
+- `magic-icon-*.webp`：六个屏幕符号 `magician` / `coin` / `chest` / `token` / `wheel` / `wing`，256×256 圆角瓦片，自带深蓝底与金边，按整块绘制（`src/magic-art.js` 的 `drawSymbol`）。
+- 矢量源（SVG）与预览表在 [magic-icons/sheet.html](magic-icons/sheet.html)，浏览器打开可看到方案 A/B 与 56/84px 实际尺寸预览。
+- 重新导出：用无头 Chrome 截图 `sheet.html?single=A-<符号>&size=256`（透明背景），再用 `cwebp -q 92 -alpha_q 100` 转成 WebP。
+- 素材清单在 `src/asset-paths.js` 的 `MAGIC_ICONS`，生产构建随 `SCENE_TEXTURES` 一同输出。
+
 ## Web 运行素材
 
 PNG 保留为设计母版；运行 WebP 保持既有像素尺寸，RGBA 图按 alpha > 24 的可见范围预裁切，透明通道逐像素一致。执行 `python3 tools/prepare-web-assets.py`（Pillow 11.3.0）可按素材分别重建：背景质量88，宝箱／机身／钢板／转盘90，金币91，大奖币图92。侧翼运行图经过独立展开加工，脚本保留该文件；需要更改时按侧翼说明单独处理。

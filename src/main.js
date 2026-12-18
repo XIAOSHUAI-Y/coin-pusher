@@ -384,7 +384,8 @@ function drop() {
   if(game.snapshot().canRestart){openMenu('restart');return;}
   unlockAudio();
   if (!game.drop()) {
-    if (game.balance === 0 && !game.infiniteCoins) toast('硬币用完了，等待落币或在暂停菜单重新开局');
+    if (game.rewardLocked) toast('奖励发放中，暂停投币，发放完成后继续');
+    else if (game.balance === 0 && !game.infiniteCoins) toast('硬币用完了，等待落币或在暂停菜单重新开局');
   }
 }
 
@@ -531,13 +532,13 @@ function updateUI() {
   const spinText=pending?t('已开奖 {drawn}/{accepted} · 待开 {pending} 次',{drawn:state.spinBatch.drawn,accepted:state.spinBatch.accepted,pending}):t(descriptions[stage]??'');
   const spinUI=spinHidden+'|'+spinText;
   if(spinUI!==previousSpinUI){$('spin-status').hidden=spinHidden;$('spin-status').textContent=spinText;previousSpinUI=spinUI;}
-  const hash=[state.balance,state.won,state.canRestart,state.infiniteCoins,state.outletPaused,Math.round(state.aim*10),game.paused,getLanguage()].join('|');
+  const hash=[state.balance,state.won,state.canRestart,state.rewardLocked,state.infiniteCoins,state.outletPaused,Math.round(state.aim*10),game.paused,getLanguage()].join('|');
   if(hash!==previousUI){
     $('balance').textContent=state.balance;$('balance-label').textContent=t(state.infiniteCoins?'无限投币':'可用币');$('won').textContent=state.won;
     const empty=state.balance===0&&!state.infiniteCoins;
-    $('drop-title').textContent=t(state.canRestart?'再来一局':empty?'等待落币':'投入一枚');
-    document.querySelector('.drop-sub').textContent=state.canRestart?t('本局入袋 {count} 枚',{count:state.won}):empty?t('在途硬币与奖励继续结算'):t(inputMode==='touch'?'长按连投 · 松手停止':'按住连投 · 松开停止');
-    $('drop').setAttribute('aria-label',state.canRestart?t('重新开局'):empty?t('等待在途硬币与奖励结算'):state.infiniteCoins?t('投入一枚硬币，无限投币'):t('投入一枚硬币，可用 {count} 枚',{count:state.balance}));
+    $('drop-title').textContent=t(state.canRestart?'再来一局':state.rewardLocked?'奖励发放中':empty?'等待落币':'投入一枚');
+    document.querySelector('.drop-sub').textContent=state.canRestart?t('本局入袋 {count} 枚',{count:state.won}):state.rewardLocked?t('发放完成后继续投币'):empty?t('在途硬币与奖励继续结算'):t(inputMode==='touch'?'长按连投 · 松手停止':'按住连投 · 松开停止');
+    $('drop').setAttribute('aria-label',state.canRestart?t('重新开局'):state.rewardLocked?t('奖励发放中，暂停投币'):empty?t('等待在途硬币与奖励结算'):state.infiniteCoins?t('投入一枚硬币，无限投币'):t('投入一枚硬币，可用 {count} 枚',{count:state.balance}));
     $('outlet-toggle').disabled=game.paused;
     $('outlet-toggle').setAttribute('aria-pressed',String(state.outletPaused));
     $('outlet-toggle').setAttribute('aria-label',t(state.outletPaused?'继续出币口左右摆动':'暂停出币口左右摆动'));

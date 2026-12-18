@@ -17,49 +17,17 @@ function roundRect(ctx, x, y, w, h, r) {
   ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
 }
 
-/** 魔术师头像：金礼帽、脸、星星棒，全部用 canvas 矢量画。 */
-function drawMagician(ctx, cx, cy, size) {
-  const r = size * .32;
-  const glow = ctx.createRadialGradient(cx, cy - size * .05, r * .2, cx, cy, r * 1.25);
-  glow.addColorStop(0, '#7a4fd6'); glow.addColorStop(.65, '#2c1560'); glow.addColorStop(1, '#140a2e');
-  ctx.beginPath(); ctx.arc(cx, cy, r * 1.25, 0, Math.PI * 2); ctx.fillStyle = glow; ctx.fill();
-  ctx.fillStyle = '#f6cd70';
-  ctx.beginPath(); ctx.ellipse(cx, cy - r * .34, r * .92, r * .20, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(cx - r * .52, cy - r * .36); ctx.lineTo(cx - r * .38, cy - r * 1.02);
-  ctx.lineTo(cx + r * .38, cy - r * 1.02); ctx.lineTo(cx + r * .52, cy - r * .36); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#d99a33'; ctx.fillRect(cx - r * .46, cy - r * .62, r * .92, r * .13);
-  ctx.fillStyle = '#f7d8b6'; ctx.beginPath(); ctx.arc(cx, cy + r * .12, r * .52, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#2a1a33';
-  ctx.beginPath(); ctx.arc(cx - r * .18, cy + r * .02, r * .07, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(cx + r * .18, cy + r * .02, r * .07, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#2a1a33'; ctx.lineWidth = r * .07; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.arc(cx, cy + r * .14, r * .22, .25, Math.PI - .25); ctx.stroke();
-  ctx.fillStyle = '#ffe9a6';
-  const sx = cx + r * .72, sy = cy + r * .58, sr = r * .22;
-  ctx.beginPath();
-  for (let i = 0; i < 10; i++) {
-    const a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? sr * .45 : sr;
-    ctx.lineTo(sx + Math.cos(a) * rad, sy + Math.sin(a) * rad);
-  }
-  ctx.closePath(); ctx.fill();
-}
-
-/** 图案：魔术师矢量画，其余素材用现有 webp / 币面图，缺图时用金币渐变色占位。 */
+/** 符号图标：方案 A 金辉浮雕瓦片自带圆角底板与金边，按整块绘制；缺图时退回金色圆占位。 */
 export function drawSymbol(ctx, id, cx, cy, size, images = {}) {
-  if (id === MAGICIAN) { drawMagician(ctx, cx, cy, size); return; }
-  const image = images?.[id], r = size * .34;
-  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
+  const image = images?.[id], side = size * .70;
   if (image && image.width && image.height) {
-    const side = Math.min(image.width, image.height);
-    ctx.drawImage(image, (image.width - side) / 2, (image.height - side) / 2, side, side, cx - r, cy - r, r * 2, r * 2);
-  } else {
-    const fallback = ctx.createRadialGradient(cx, cy, r * .15, cx, cy, r);
-    fallback.addColorStop(0, '#f6cd70'); fallback.addColorStop(1, '#8c5a1e');
-    ctx.fillStyle = fallback; ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
+    ctx.drawImage(image, cx - side / 2, cy - side / 2, side, side);
+    return;
   }
-  ctx.restore();
-  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
-  ctx.strokeStyle = '#f6cd70'; ctx.lineWidth = Math.max(3, size * .035); ctx.stroke(); ctx.restore();
+  const r = size * .34;
+  const fallback = ctx.createRadialGradient(cx, cy, r * .15, cx, cy, r);
+  fallback.addColorStop(0, '#f6cd70'); fallback.addColorStop(1, '#8c5a1e');
+  ctx.fillStyle = fallback; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
 }
 
 /** 中奖格：全盘全亮；JP 亮对应横排；小玛丽亮斜排魔术师；连线亮该排/斜排。 */

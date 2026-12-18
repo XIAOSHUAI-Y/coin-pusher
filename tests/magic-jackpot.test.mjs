@@ -95,7 +95,7 @@ test('开心三十秒：开奖后有概率触发，期间每投 1 枚立刻返 2
     g.random=()=>{if(first){first=false;return .01;}return orig();};
     let guard=0;
     const coin=g.addCoin(spinPosition(g.time,g.gatePhase),CONFIG.gateY-.01,CONFIG.boardZ,{vertical:true});
-    g.crossSpin(coin);g.spinQueue[0].forcedGrid=['coin','coin','coin','coin','chest','token','wing','wing','token'];
+    g.crossSpin(coin);g.spinQueue[0].forcedGrid=['coin','chest','token','wheel','wing','coin','chest','token','wheel'];
     // 开奖结束（1.5s）后 5% 判定触发；放宽循环，直到进入 bonus
     for(let i=0;i<200&&!g.screen.bonus;i++){g.step();guard++;}
     assert.ok(g.screen.bonus,'应触发开心三十秒');assert.equal(g.screen.bonus.kind,'happy30');
@@ -108,6 +108,23 @@ test('开心三十秒：开奖后有概率触发，期间每投 1 枚立刻返 2
     g.time+=.05;g.step();assert.equal(g.screen.bonus,null);
     assert.ok(events.some(e=>e.type==='happy30-end'));
     assert.ok(guard>0);
+  }finally{g.world.free();}
+});
+
+test('奖励发放期间：不能投币，经过中奖孔的币不计中奖，发放完成后恢复',()=>{
+  const events=[],g=new Game({seed:0,layoutSeed:42,onEvent:e=>events.push(e)});
+  try{
+    hit(g,['coin','coin','coin','coin','chest','token','wing','wing','token']);g.rewards=false;
+    for(let i=0;i<4/CONFIG.step&&!events.some(e=>e.type==='prize');i++)g.step();
+    assert.equal(g.rewardLocked,true);
+    g.time+=CONFIG.cooldown;assert.equal(g.drop(),false,'发放期间不能投币');
+    const crossing=g.addCoin(spinPosition(g.time,g.gatePhase),CONFIG.gateY-.01,CONFIG.boardZ,{vertical:true});
+    g.crossSpin(crossing);
+    assert.equal(g.stats.spinsAccepted,1,'发放期间过孔币不计中奖');
+    assert.equal(crossing.spinChecked,true);assert.equal(g.spinQueue.length,0);
+    for(let i=0;i<12/CONFIG.step&&g.rewardJob;i++)g.step();
+    assert.equal(g.rewardJob,null);assert.equal(g.spinQueue.length,0);
+    g.time+=CONFIG.cooldown;assert.equal(g.drop(),true,'发放完成后恢复投币');
   }finally{g.world.free();}
 });
 

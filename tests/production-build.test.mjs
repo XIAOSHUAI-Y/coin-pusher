@@ -25,7 +25,8 @@ test('生产资源按内容指纹缓存，HTML更新、旧地址及所有素材�
  assert.ok(sizes.reduce((sum,item)=>sum+item.bytes,0)<=13_500_000,'运行资源总量预算13.5MB');
  assert.ok(sizes.filter(item=>item.file.endsWith('.webp')).reduce((sum,item)=>sum+item.bytes,0)<=2_800_000,'贴图预算2.8MB');
  assert.ok(sizes.filter(item=>item.file.endsWith('.flac')).every(item=>item.bytes<=1_300_000),'无损音乐预算1.3MB');
- assert.equal(files.length,Object.keys(assets).length);assert.equal(files.filter(f=>f.endsWith('.webp')).length,8);
+ // 8 张场景贴图 + 6 枚大魔术师符号图标
+ assert.equal(files.length,Object.keys(assets).length);assert.equal(files.filter(f=>f.endsWith('.webp')).length,14);
  assert.ok(!files.some(f=>/\.(wav|map|md)$/.test(f)));assert.equal(files.filter(f=>f.endsWith('.png')).length,2,'仅保留两张系统图标PNG');
  assert.equal(files.filter(f=>f.endsWith('.flac')).length,2);
  const attribution=await readFile(resolve(dist,'THIRD_PARTY_LICENSES.txt'),'utf8');

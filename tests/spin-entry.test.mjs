@@ -38,18 +38,18 @@ test('门框外侧经过的真实落币保持未命中',()=>{
  }
 });
 
-test('六枚真实落币连续穿过移动入口，命中与各自开奖一一对应',()=>{
- const events=[],g=new Game({seed:0,layoutSeed:42,onEvent:e=>events.push(e)}),ids=[];g.gatePhase=0;let k=0;g.random=()=>[.2,.55,.85,.4,.7][k++%5];
- for(let frame=0;frame<1500;frame++){
-  if(frame<180&&frame%30===0){
-   const c=g.addCoin(spinPosition(g.time,g.gatePhase),CONFIG.gateY+.7,CONFIG.boardZ,{vertical:true});
-   c.body.velocity.set(3.2*Math.PI*2/6.2*Math.cos(g.time*Math.PI*2/6.2),-3.6,0);ids.push(c.id);
-  }
-  g.step();
- }
- const hits=events.filter(e=>e.type==='spin'&&ids.includes(e.id)),prizes=events.filter(e=>e.type==='prize'&&ids.includes(e.coinId));
- assert.deepEqual(hits.map(e=>e.id),ids);assert.deepEqual(prizes.map(e=>e.coinId),ids);
- assert.equal(new Set(hits.map(e=>e.spinId)).size,6);g.world.free();
+test('真实落币：命中后进入奖励，期间穿过中奖孔的币不计中奖',()=>{
+ const events=[],g=new Game({seed:0,layoutSeed:42,onEvent:e=>events.push(e)});g.gatePhase=0;
+ const spawn=()=>{const c=g.addCoin(spinPosition(g.time,g.gatePhase),CONFIG.gateY+.7,CONFIG.boardZ,{vertical:true});c.body.velocity.set(3.2*Math.PI*2/6.2*Math.cos(g.time*Math.PI*2/6.2),-3.6,0);return c;};
+ const first=spawn();
+ for(let frame=0;frame<120&&!events.some(e=>e.type==='spin');frame++)g.step();
+ assert.equal(g.stats.spinsAccepted,1);assert.equal(first.spinChecked,true);
+ const second=spawn();
+ for(let frame=0;frame<120;frame++)g.step();
+ assert.equal(second.spinChecked,true,'奖励期间过孔的币被忽略并标记');
+ assert.equal(g.stats.spinsAccepted,1,'奖励期间不产生新中奖');
+ assert.deepEqual(events.filter(e=>e.type==='spin').map(e=>e.id),[first.id]);
+ g.world.free();
 });
 test('高速整步越过入口仍计一次，上行或从门框前方经过保持无奖',()=>{
  for(const [vy,z,expected] of [[-80,CONFIG.boardZ,1],[80,CONFIG.boardZ,0],[-80,CONFIG.boardZ+.5,0]]){
