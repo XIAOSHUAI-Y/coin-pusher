@@ -35,4 +35,5 @@ test('生产资源按内容指纹缓存，HTML更新、旧地址及所有素材�
  const headers=await readFile(resolve(dist,'_headers'),'utf8');assert.match(headers,/\/index\.html\n  Cache-Control: no-cache/);assert.match(headers,/\/static\/\*\n  Cache-Control: public, max-age=31536000, immutable/);
  assert.ok(!headers.split('/\n')[0].includes('max-age'),'全局头不会覆盖HTML的更新策略');
  assert.match(basename(assets['./game.js']),/^game-[\w-]+\.js$/);
+ assert.equal(await readFile(resolve(dist,'game.js'),'utf8'),script,'根级稳定入口与指纹脚本内容一致，供不支持重定向的静态托管重试');
 });

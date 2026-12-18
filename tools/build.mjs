@@ -72,6 +72,8 @@ export async function buildGame({ production = false } = {}) {
     await emit('./style.css',css);
     const entry=Object.entries(bundle.metafile.outputs).find(([,value])=>value.entryPoint)?.[0];
     assets['./game.js']=`./static/${path.basename(entry)}`;aliases['/game.js']=assets['./game.js'].slice(1);
+    // GitHub Pages 不支持 _redirects：在站点根放一份稳定入口，页面加载失败重试时可直接取到。
+    await copyFile(path.join(root,'dist',assets['./game.js']),path.join(root,'dist/game.js'));
     for(const [logical,target]of Object.entries(assets))html=html.replaceAll(logical,target);
     await writeFile(path.join(root,'dist/_redirects'),Object.entries(aliases).map(([source,target])=>`${source} ${target} 302`).join('\n')+'\n');
   }else await writeFile(path.join(root,'dist/style.css'),css);
