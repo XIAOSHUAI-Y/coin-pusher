@@ -111,18 +111,40 @@ test('开心三十秒：开奖后有概率触发，期间每投 1 枚立刻返 2
   }finally{g.world.free();}
 });
 
-test('连线奖直接入账（横排 ×1、斜排 ×2 叠加），奖池不变',()=>{
+test('连线奖改为投放等量实体币（横排 ×1、斜排 ×2 叠加），不直接记分，奖池不变',()=>{
   const events=[],g=new Game({seed:0,layoutSeed:42,onEvent:e=>events.push(e)});
   try{
-    // 顶排金币 ×1 = 3；主对角金币 ×2 = 6；合计 9 分
-    hit(g,['coin','coin','coin','coin','coin','chest','chest','token','coin']);
-    seconds(g,4);
+    // 顶排金币 ×1 = 3；主对角金币 ×2 = 6；合计 9 分 → 投放 9 枚实体币
+    hit(g,['coin','coin','coin','coin','coin','chest','chest','token','coin']);g.rewards=false;
+    for(let i=0;i<4/CONFIG.step&&!events.some(e=>e.type==='prize');i++)g.step();
     const prize=events.find(e=>e.type==='prize');
     assert.equal(prize.prize.all,false);assert.deepEqual(prize.prize.jp,[]);assert.equal(prize.prize.mini,null);
     assert.deepEqual(prize.prize.lines.map(l=>[l.type,l.index,l.symbol,l.multiplier,l.points]),[['row',0,'coin',1,3],['diag',0,'coin',2,6]]);
     assert.equal(prize.prize.points,9);assert.equal(prize.prize.payout,9);
-    assert.equal(g.won,9);assert.equal(g.balance,59);assert.equal(g.rewardJob,null);
-    assert.equal(events.filter(e=>e.type==='released').length,0);
+    assert.equal(g.won,0);assert.equal(g.balance,50);assert.equal(g.credited,0);
+    assert.equal(g.rewardJob?.stage,'release');assert.equal(g.rewardJob?.lineRelease,true);assert.equal(g.rewardJob?.total,9);
+    for(let i=0;i<12/CONFIG.step&&g.rewardJob;i++)g.step();
+    assert.deepEqual(events.filter(e=>e.type==='released').map(e=>e.amount),[9]);
+    assert.equal(g.rewardIssued,9);assert.equal(g.rewardJob,null);
+    assert.equal(g.coins.filter(c=>c.source==='bonus').length,9);
+  }finally{g.world.free();}
+});
+
+test('JP 与连线同时命中：JP 分直接入账，连线分改投实体币',()=>{
+  const events=[],g=new Game({seed:0,layoutSeed:42,onEvent:e=>events.push(e)});
+  try{
+    g.screen.pools.jp1=503;
+    // 中排三个魔术师拿 JP1 503 分；顶排金币三连 3 分改投实体币
+    hit(g,['coin','coin','coin','magician','magician','magician','wing','chest','token']);g.rewards=false;
+    for(let i=0;i<4/CONFIG.step&&!events.some(e=>e.type==='prize');i++)g.step();
+    const prize=events.find(e=>e.type==='prize');
+    assert.deepEqual(prize.prize.jp,['jp1']);assert.equal(prize.prize.jpPoints,503);
+    assert.equal(prize.prize.points,3);assert.equal(prize.prize.payout,506);
+    assert.equal(g.won,503);assert.equal(g.balance,50+503);assert.equal(g.credited,503);
+    assert.equal(g.rewardJob?.stage,'release');assert.equal(g.rewardJob?.total,3);assert.equal(g.rewardJob?.lineRelease,true);
+    for(let i=0;i<12/CONFIG.step&&g.rewardJob;i++)g.step();
+    assert.deepEqual(events.filter(e=>e.type==='released').map(e=>e.amount),[3]);
+    assert.equal(g.rewardIssued,3);assert.equal(g.rewardJob,null);
   }finally{g.world.free();}
 });
 

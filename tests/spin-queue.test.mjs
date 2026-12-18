@@ -10,11 +10,14 @@ test('同一帧连续三次命中逐次排队开奖，同一枚币重复检测�
  const events=[],g=new Game({seed:0,layoutSeed:42,onEvent:e=>events.push(e)});
  const ids=[hit(g).id,hit(g).id,hit(g).id];assert.equal(g.spinQueue.length,3);assert.equal(g.stats.spinsAccepted,3);
  for(const item of g.spinQueue)item.forcedGrid=win;
- // 奖励分直接入账，不再产生额外物理币；三笔按原币身份依次开奖。
+ g.rewards=false;
+ // 连线奖不再直接记分，三笔按原币身份依次开奖并各投放 3 枚实体币。
  steps(g,12);const prizes=events.filter(e=>e.type==='prize'&&ids.includes(e.coinId));assert.equal(prizes.length,3);assert.deepEqual(prizes.map(e=>e.coinId),ids);assert.deepEqual(prizes.map(e=>e.spinId),[1,2,3]);
  const started=events.filter(e=>e.type==='spin-start'&&ids.includes(e.coinId));
  assert.deepEqual(started.map(e=>e.coinId),ids);assert.deepEqual(prizes.map(e=>e.prize.payout),[3,3,3]);
- assert.ok(g.won>=9);assert.ok(g.spinQueue.every(job=>!ids.includes(job.coinId)));assert.ok(!ids.includes(g.rewardJob?.coinId));
+ assert.deepEqual(events.filter(e=>e.type==='released'&&ids.includes(e.coinId)).map(e=>e.amount),[3,3,3]);
+ assert.equal(g.credited,0);assert.equal(g.rewardIssued,9);
+ assert.ok(g.spinQueue.every(job=>!ids.includes(job.coinId)));assert.ok(!ids.includes(g.rewardJob?.coinId));
 });
 test('大奖期间的新命中保留，暂停冻结队列，恢复后按顺序兑现',()=>{
  const events=[],g=new Game({seed:0,layoutSeed:42,onEvent:e=>events.push(e)});g.startJackpot();
@@ -26,7 +29,7 @@ test('大奖期间的新命中保留，暂停冻结队列，恢复后按顺序�
  // 奖励币继续经过入口可产生新的真实命中；核对原始两笔完成，而非要求所有连锁队列为空。
  assert.ok(g.spinQueue.every(job=>![first,second].includes(job.coinId)));
  assert.ok(![first,second].includes(g.rewardJob?.coinId));
- assert.ok(g.won>=6);
+ assert.deepEqual(events.filter(e=>e.type==='released'&&[first,second].includes(e.coinId)).map(e=>e.amount),[3,3]);
 });
 test('门口按实际穿越时刻判断，避免帧末横移造成窄开口边界误判',()=>{
  const g=new Game({seed:0,layoutSeed:42}),end=CONFIG.step,mid=end/2,x=spinPosition(mid,g.gatePhase);

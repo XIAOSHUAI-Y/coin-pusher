@@ -57,11 +57,13 @@ function validScreen(s){
 }
 function validReward(job){
   if(job===null)return true;if(!job)return false;
+  const line=optional(job,'lineCoins',v=>integer(v,1,10000))&&optional(job,'lineRelease',v=>typeof v==='boolean');
   if(job.stage==='screen')return list(job.grid,id=>SYMBOL_IDS.includes(id),9)&&job.grid.length===9&&number(job.started,0)&&number(job.duration,.001,60);
-  if(job.stage==='xiaomali')return number(job.started,0)&&number(job.duration,.001,60)&&integer(job.points,0);
-  if(!['train','release'].includes(job.stage)||![2,4,6,60,100].includes(job.total)||!integer(job.remaining,1,job.total))return false;
-  if(job.total===60&&(!integer(job.car,1,3)||!number(job.targetAngle)))return false;
-  return job.stage==='train'?job.total===60:number(job.next,0);
+  if(job.stage==='xiaomali')return number(job.started,0)&&number(job.duration,.001,60)&&integer(job.points,0)&&line;
+  if(!['train','release'].includes(job.stage)||!integer(job.total,1,10000)||!integer(job.remaining,1,job.total))return false;
+  const fromTrain=job.direct!==true&&job.car!==undefined;
+  if(fromTrain&&(job.total!==60||!integer(job.car,1,3)||!number(job.targetAngle)))return false;
+  return line&&(job.stage==='train'?fromTrain:number(job.next,0));
 }
 
 /** 本地存储也会损坏或来自旧版本；在创建物理世界前校验全部结构和奖励账本。 */

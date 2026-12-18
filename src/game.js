@@ -380,11 +380,22 @@ export class Game {
     this.lastJackpot=this.time;this.stats.jackpots++;this.rewardMessage='全盘奖 · 投放 100 枚';
     this.emit('jackpot',null,{direct:true,amount:100,coinId:trigger.coinId,spinId:trigger.spinId});
   }
+  /** 连线奖不再直接记分，按分数投放等量实体币（1 分 = 1 枚）。 */
+  startLineRelease(trigger={},coins=0){
+    const total=Math.max(1,Math.floor(coins));
+    this.rewardJob={coinId:trigger.coinId,spinId:trigger.spinId,stage:'release',direct:true,lineRelease:true,total,remaining:total,next:this.time+.5};
+    this.rewardMessage=`连线奖 · 投放 ${total} 枚`;
+    return this.rewardJob;
+  }
+  /** 升级项（专列/小玛丽）结束后再补投连线奖的实体币。 */
+  queueLineCoins(lineCoins){
+    if(lineCoins>0&&this.rewardJob&&!this.rewardJob.lineRelease)this.rewardJob.lineCoins=lineCoins;
+  }
   startHappy30(){
     this.screen.bonus={kind:'happy30',started:this.time,endsAt:this.time+SCREEN_RULE.happyDuration};
     this.rewardMessage='开心三十秒 · 投币立刻返币';this.emit('happy30',null,{duration:SCREEN_RULE.happyDuration,rewards:SCREEN_RULE.happyReturn});
   }
-  /** 开奖与奖励出币串行，普通推币持续运行；屏幕分直接入账，物理币保留给全盘奖与专列。 */
+  /** 开奖与奖励出币串行，普通推币持续运行；JP/小玛丽直接记分，连线奖按分投放实体币。 */
   advanceRewards(dt) {
     let job=this.rewardJob;
     const nextCheat=this.cheatQueue[0];
@@ -405,12 +416,15 @@ export class Game {
       this.screen.result={...result,at:this.time};
       this.stats.spinsDrawn++;this.spinBatch.drawn++;
       this.emit('prize',null,{prize:this.screen.result,grid:job.grid,coinId:job.coinId,spinId:job.spinId});
-      if(result.payout>0)this.credit(result.payout,'screen');
-      // 演出层级：全盘奖→百币投放，JP3→六站专列，小玛丽→自动转盘；其余分数已入账即结束。
+      const lineCoins=result.points,banked=result.payout-lineCoins;
+      if(banked>0)this.credit(banked,'screen');
+      // 演出层级：全盘奖→百币投放，JP3→六站专列，小玛丽→自动转盘，连线奖→等量实体币投放。
       if(result.all)this.startDirectJackpot(job);
       else if(result.jp.includes('jp3'))this.startJackpot(job);
       else if(result.mini==='xiaomali')this.rewardJob={coinId:job.coinId,spinId:job.spinId,stage:'xiaomali',started:this.time,duration:SCREEN_RULE.xiaomaliDuration,points:rollXiaomali(this.random)};
+      else if(lineCoins>0)this.startLineRelease(job,lineCoins);
       else{this.rewardJob=null;this.rewardMessage='屏幕开奖完成';}
+      this.queueLineCoins(lineCoins);
       if(!this.screen.bonus&&this.random()<SCREEN_RULE.happyChance)this.startHappy30();
     }
     job=this.rewardJob;
@@ -420,6 +434,7 @@ export class Game {
       this.emit('minigame',null,{kind:'xiaomali',points:job.points,coinId:job.coinId,spinId:job.spinId});
       this.rewardMessage=`小玛丽 · ${job.points} 分`;
       this.rewardJob=null;
+      if(job.lineCoins>0)this.startLineRelease(job,job.lineCoins);
     }
     if(this.screen.bonus?.kind==='happy30'&&this.time>=this.screen.bonus.endsAt){this.screen.bonus=null;this.emit('happy30-end');}
     if(job?.stage==='train'&&this.trainCargo.reduce((n,car)=>n+car.length,0)===0){this.trainAngle+=dt*.65;}
@@ -431,12 +446,13 @@ export class Game {
     }else if(!this.trainUnloadCar)this.trainAngle+=dt*.22;
     if(this.refillAt&&this.trainAngle>=this.refillAt){this.loadCargo();this.refillAt=null;this.emit('refill');}
     if(job?.stage==='release'&&this.time>=job.next){
-      if(job.total===60){const cargo=this.trainCargo[job.car-1].pop();this.addCoin(0,0,0,{source:'train',cargo});}
+      const fromTrain=job.direct!==true&&job.car!==undefined;
+      if(fromTrain){const cargo=this.trainCargo[job.car-1].pop();this.addCoin(0,0,0,{source:'train',cargo});}
       else {const mouth=this.outletPose(),coin=this.addCoin(mouth.releaseX,mouth.releaseY,CONFIG.boardZ,{source:'bonus',vertical:true});coin.body.velocity.set(mouth.vx,mouth.vy,0);}
-      this.rewardIssued++;job.remaining--;job.next=this.time+(job.total===60?.10:.19);
-      if(job.total===60){this.trainLoads[job.car-1]--;this.unloadProgress=1-this.trainLoads[job.car-1]/20;}
-      if(job.remaining===0){this.emit('released',null,{amount:job.total,coinId:job.coinId,spinId:job.spinId});this.rewardJob=null;this.trainUnloadCar=0;if(job.total===60)this.refillAt=this.trainAngle+Math.PI;this.rewardMessage=job.direct?'投放完成':'投放完成 · 专列已清空';}
-      else if(job.total===60&&this.trainLoads[job.car-1]===0){job.car++;job.stage='train';job.targetAngle+=CONFIG.trainSpacing;this.trainUnloadCar=0;this.unloadProgress=0;}
+      this.rewardIssued++;job.remaining--;job.next=this.time+(fromTrain?.10:.19);
+      if(fromTrain){this.trainLoads[job.car-1]--;this.unloadProgress=1-this.trainLoads[job.car-1]/20;}
+      if(job.remaining===0){this.emit('released',null,{amount:job.total,coinId:job.coinId,spinId:job.spinId});this.rewardJob=null;this.trainUnloadCar=0;if(fromTrain)this.refillAt=this.trainAngle+Math.PI;this.rewardMessage=job.direct?'投放完成':'投放完成 · 专列已清空';if(job.lineCoins>0)this.startLineRelease(job,job.lineCoins);}
+      else if(fromTrain&&this.trainLoads[job.car-1]===0){job.car++;job.stage='train';job.targetAngle+=CONFIG.trainSpacing;this.trainUnloadCar=0;this.unloadProgress=0;}
     }
   }
   /** 静态币拱仍是机内库存；只有正在运动的高位金币或运输中的载币属于在途。 */

@@ -527,7 +527,7 @@ function updateUI() {
   const state=game.snapshot(),pending=state.spinOutstanding,stage=state.rewardStage;
   const resultVisible=game.time<rewardNotice.until&&rewardNotice.priority>=2;
   const spinHidden=(!stage&&!pending)||(resultVisible&&!pending);
-  const descriptions={screen:'屏幕开奖中',xiaomali:'小玛丽转盘',train:'大奖专列停靠',release:game.rewardJob?.direct?'全盘奖 · 100 枚投放中':game.rewardJob?.total===60?'大奖卸币中':'奖励投币中'};
+  const descriptions={screen:'屏幕开奖中',xiaomali:'小玛丽转盘',train:'大奖专列停靠',release:game.rewardJob?.lineRelease?'连线奖 · 投放中':game.rewardJob?.direct?'全盘奖 · 100 枚投放中':game.rewardJob?.total===60?'大奖卸币中':'奖励投币中'};
   const spinText=pending?t('已开奖 {drawn}/{accepted} · 待开 {pending} 次',{drawn:state.spinBatch.drawn,accepted:state.spinBatch.accepted,pending}):t(descriptions[stage]??'');
   const spinUI=spinHidden+'|'+spinText;
   if(spinUI!==previousSpinUI){$('spin-status').hidden=spinHidden;$('spin-status').textContent=spinText;previousSpinUI=spinUI;}

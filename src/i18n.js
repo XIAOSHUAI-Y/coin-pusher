@@ -192,6 +192,7 @@ const EN = {
   "小玛丽": "Little Mary",
   "小玛丽 · {count} 分": "Little Mary · {count} points",
   "小玛丽转盘": "Little Mary wheel",
+  "连线奖 · 投放中": "Line win · Dropping coins",
   "开心三十秒": "Happy 30 seconds",
   "开心三十秒 · 投币立刻返 {count} 枚": "Happy 30 seconds · Every drop returns {count} coins",
   "开心三十秒 · 投币立刻返币": "Happy 30 seconds · Every drop returns coins",
