@@ -1,0 +1,608 @@
+[
+  {
+    "version": "0.5.31",
+    "updatedAt": "2026-12-11T20:48:00+08:00",
+    "title": "恢复高清模式原生清晰度",
+    "titleEn": "Restored native resolution in High quality mode",
+    "changes": [
+      "高清模式重新按屏幕原生清晰度渲染，与自动平衡、流畅三档画质选择保持清晰区分。"
+    ],
+    "changesEn": [
+      "Restored native screen resolution in High quality mode so High, Auto, and Smooth remain clearly distinct."
+    ]
+  },
+  {
+    "version": "0.5.30",
+    "updatedAt": "2026-12-11T20:13:00+08:00",
+    "title": "移动端持续流畅度优化",
+    "titleEn": "Mobile sustained framerate optimization",
+    "changes": [
+      "优化高分辨率手机上的默认渲染密度，在保持画面清晰与材质细节的同时降低发热与耗电，提升长时间游玩的流畅度。"
+    ],
+    "changesEn": [
+      "Optimized the default mobile render resolution on high-density phones to reduce heat and power draw while keeping visuals sharp during longer sessions."
+    ]
+  },
+  {
+    "version": "0.5.29",
+    "updatedAt": "2026-12-11T16:56:00+08:00",
+    "title": "渲染性能与设置保存优化",
+    "titleEn": "Rendering performance and settings persistence",
+    "changes": [
+      "优化 3D 光照、阴影与场景合批效率，改善长时间游玩的流畅度。",
+      "增强长期设置保留，跨周重新打开页面后帧率显示等偏好保持生效。"
+    ],
+    "changesEn": [
+      "Optimized 3D lighting, shadows, and scene batching for smoother sustained play.",
+      "Improved long-term settings persistence so preferences like FPS display stay saved across weeks."
+    ]
+  },
+  {
+    "version": "0.5.28",
+    "updatedAt": "2026-11-09T11:52:24+08:00",
+    "title": "设置保存与同步优化",
+    "titleEn": "Settings saving and sync improvements",
+    "changes": [
+      "改善设置在新页面和恢复游玩时的保留与同步。",
+      "设置保存遇到问题时提供清晰提示。"
+    ],
+    "changesEn": [
+      "Improved settings retention and syncing across new pages and resumed play.",
+      "Added a clear message when settings cannot be saved."
+    ]
+  },
+  {
+    "version": "0.5.27",
+    "updatedAt": "2026-11-08T23:40:05+08:00",
+    "title": "落币口与开局画面修复",
+    "titleEn": "Side outlet and opening layout fixes",
+    "changes": [
+      "优化两侧落币口的边缘和阴影金属质感。",
+      "修复新开局时部分金币穿入侧墙的问题。"
+    ],
+    "changesEn": [
+      "Refined the side outlet edges and shaded metal surfaces.",
+      "Fixed coins clipping into side walls at the start of a new game."
+    ]
+  },
+  {
+    "version": "0.5.26",
+    "updatedAt": "2026-11-07T01:53:30+08:00",
+    "title": "二层推台碰撞修复",
+    "titleEn": "Upper shelf collision fix",
+    "changes": [
+      "修复连续投币时金币陷入二层台面或穿过台边的问题。"
+    ],
+    "changesEn": [
+      "Fixed coins sinking into the upper shelf or clipping through its edges during repeated drops."
+    ]
+  },
+  {
+    "version": "0.5.25",
+    "updatedAt": "2026-11-07T00:53:07+08:00",
+    "title": "背景与操作按钮优化",
+    "titleEn": "Background and control refinements",
+    "changes": [
+      "改善 Safari 浏览器栏与游戏背景的衔接。",
+      "统一摆动按钮的外观和状态反馈。"
+    ],
+    "changesEn": [
+      "Smoother transitions between Safari browser bars and the game background.",
+      "Refined the swing button styling and state feedback."
+    ]
+  },
+  {
+    "version": "0.5.24",
+    "updatedAt": "2026-11-06T23:15:28+08:00",
+    "title": "操作与运行信息优化",
+    "titleEn": "Control and display refinements",
+    "changes": [
+      "调整投币按钮文字对齐。",
+      "帧率显示补充画面倍率信息。"
+    ],
+    "changesEn": [
+      "Centered the text on the coin-drop button.",
+      "Added rendering scale to the frame-rate display."
+    ]
+  },
+  {
+    "version": "0.5.23",
+    "updatedAt": "2026-11-02T10:28:14+08:00",
+    "title": "金币音量平衡",
+    "titleEn": "Balanced coin volume",
+    "changes": [
+      "调低金币碰撞与落币声，改善整体音量平衡。"
+    ],
+    "changesEn": [
+      "Softer coin collision and landing sounds for a more balanced mix."
+    ]
+  },
+  {
+    "version": "0.5.22",
+    "updatedAt": "2026-11-02T02:25:13+08:00",
+    "title": "金币声音与动态优化",
+    "titleEn": "Coin sound and dynamics",
+    "changes": [
+      "进一步增强金币碰撞与落币声音。",
+      "改善高音量和密集落币时的声音表现。"
+    ],
+    "changesEn": [
+      "Further enhanced coin collision and landing sounds.",
+      "Improved sound at high volume and during coin cascades."
+    ]
+  },
+  {
+    "version": "0.5.21",
+    "updatedAt": "2026-11-02T02:12:06+08:00",
+    "title": "金币声音增强",
+    "titleEn": "Stronger coin sounds",
+    "changes": [
+      "进一步增强金币碰撞与落币声。"
+    ],
+    "changesEn": [
+      "Further increased coin collision and landing sounds."
+    ]
+  },
+  {
+    "version": "0.5.20",
+    "updatedAt": "2026-11-02T02:03:37+08:00",
+    "title": "金币音量调整",
+    "titleEn": "Coin sound levels",
+    "changes": [
+      "调高金币碰撞与落币声，让游玩反馈更清楚。"
+    ],
+    "changesEn": [
+      "Raised coin collision and landing sounds for clearer feedback."
+    ]
+  },
+  {
+    "version": "0.5.19",
+    "updatedAt": "2026-11-02T01:49:34+08:00",
+    "title": "金币与大奖音效",
+    "titleEn": "Coin and jackpot audio",
+    "changes": [
+      "金币碰撞与落币声更自然。",
+      "新增专列行驶声和独立的大奖提示。",
+      "调整音乐与音效的音量平衡。"
+    ],
+    "changesEn": [
+      "More natural coin collision and drop sounds.",
+      "Added train movement sounds and distinct jackpot cues.",
+      "Balanced music and sound effect levels."
+    ]
+  },
+  {
+    "version": "0.5.18",
+    "updatedAt": "2026-11-02T01:33:27+08:00",
+    "title": "版本记录优化",
+    "titleEn": "Release history improvements",
+    "changes": [
+      "版本记录补充日期与时间，方便查看每次更新。"
+    ],
+    "changesEn": [
+      "Release notes now show the date and time of each update."
+    ]
+  },
+  {
+    "version": "0.5.17",
+    "updatedAt": "2026-11-02T01:32:39+08:00",
+    "title": "台沿金币接触",
+    "titleEn": "Shelf edge coin contact",
+    "changes": [
+      "修复金币翻落时部分嵌入二层台沿的问题。"
+    ],
+    "changesEn": [
+      "Fixed coins partially sinking into the upper shelf edge while tipping."
+    ]
+  },
+  {
+    "version": "0.5.16",
+    "updatedAt": "2026-11-02T01:23:28+08:00",
+    "title": "转盘奖励节奏",
+    "titleEn": "Wheel reward pacing",
+    "changes": [
+      "调整转盘奖励分布，让开奖更有变化、路线推进更活跃。"
+    ],
+    "changesEn": [
+      "Refined wheel rewards for more varied results and livelier route progress."
+    ]
+  },
+  {
+    "version": "0.5.15",
+    "updatedAt": "2026-11-02T01:09:24+08:00",
+    "title": "出币口方向控制",
+    "titleEn": "Outlet direction control",
+    "changes": [
+      "新增出币口摆动控制，方便固定方向投币。",
+      "暂停与继续游玩时保留出币口状态。"
+    ],
+    "changesEn": [
+      "Control the outlet swing to drop coins in a fixed direction.",
+      "Keep the outlet state when pausing and resuming play."
+    ]
+  },
+  {
+    "version": "0.5.14",
+    "updatedAt": "2026-11-02T01:01:57+08:00",
+    "title": "画质与操作体验",
+    "titleEn": "Graphics and interaction improvements",
+    "changes": [
+      "新增明确的画质选择与当前画质状态。",
+      "改善长按投币时的操作体验。",
+      "改善金币经过台沿时的接触表现。"
+    ],
+    "changesEn": [
+      "Choose a graphics mode and see the current graphics state.",
+      "Improved interaction while holding to drop coins.",
+      "Improved coin contact around the shelf edge."
+    ]
+  },
+  {
+    "version": "0.5.13",
+    "updatedAt": "2026-11-02T00:26:10+08:00",
+    "title": "开局与设置优化",
+    "titleEn": "Starting layout and settings",
+    "changes": [
+      "调整上层开局金币铺放。",
+      "简化开关显示，让设置状态更清楚。"
+    ],
+    "changesEn": [
+      "Refined the starting coin layout on the upper shelf.",
+      "Simpler switch labels for clearer settings."
+    ]
+  },
+  {
+    "version": "0.5.12",
+    "updatedAt": "2026-11-02",
+    "title": "机台绘制优化",
+    "titleEn": "Cabinet rendering improvements",
+    "changes": [
+      "优化机台绘制效率，保留原有画面细节。",
+      "改进图形中断后的恢复体验。"
+    ],
+    "changesEn": [
+      "More efficient cabinet rendering with the original visual detail.",
+      "Improved recovery after graphics interruptions."
+    ]
+  },
+  {
+    "version": "0.5.11",
+    "updatedAt": "2026-11-01",
+    "title": "运行信息",
+    "titleEn": "Runtime information",
+    "changes": [
+      "可在高级设置中显示实时帧率与场景金币数量。"
+    ],
+    "changesEn": [
+      "Show the live frame rate and scene coin count from Advanced settings."
+    ]
+  },
+  {
+    "version": "0.5.10",
+    "updatedAt": "2026-11-01",
+    "title": "持续游玩优化",
+    "titleEn": "Smoother extended play",
+    "changes": [
+      "改善连续投币和奖励到账时的流畅体验。"
+    ],
+    "changesEn": [
+      "Smoother continuous play and reward collection."
+    ]
+  },
+  {
+    "version": "0.5.9",
+    "updatedAt": "2026-11-01",
+    "title": "手机流畅度优化",
+    "titleEn": "Smoother mobile play",
+    "changes": [
+      "改善手机连续游玩的流畅体验。"
+    ],
+    "changesEn": [
+      "Smoother extended gameplay on mobile."
+    ]
+  },
+  {
+    "version": "0.5.8",
+    "updatedAt": "2026-11-01T09:16:41+08:00",
+    "title": "游玩体验优化",
+    "titleEn": "Gameplay experience improvements",
+    "changes": [
+      "优化加载与运行的流畅体验。",
+      "改善游戏进度的保存与恢复体验。"
+    ],
+    "changesEn": [
+      "Smoother loading and gameplay.",
+      "Improved saving and recovery of game progress."
+    ]
+  },
+  {
+    "version": "0.5.7",
+    "updatedAt": "2026-11-01T08:19:17+08:00",
+    "title": "进度保留优化",
+    "titleEn": "Progress retention improvements",
+    "changes": [
+      "改善不同游玩入口的进度保留体验。"
+    ],
+    "changesEn": [
+      "Improved progress retention across play modes."
+    ]
+  },
+  {
+    "version": "0.5.6",
+    "updatedAt": "2026-10-31T14:14:34+08:00",
+    "title": "游玩恢复优化",
+    "titleEn": "Game recovery improvements",
+    "changes": [
+      "改善返回游戏时的进度保留与恢复体验。"
+    ],
+    "changesEn": [
+      "Improved progress retention and recovery when returning to the game."
+    ]
+  },
+  {
+    "version": "0.5.5",
+    "updatedAt": "2026-10-31T12:32:55+08:00",
+    "title": "手机显示优化",
+    "titleEn": "Phone display improvements",
+    "changes": [
+      "改善手机上的画面清晰度。"
+    ],
+    "changesEn": [
+      "Improved visual clarity on phones."
+    ]
+  },
+  {
+    "version": "0.5.4",
+    "updatedAt": "2026-10-29T13:21:47+08:00",
+    "title": "机台与游玩体验优化",
+    "titleEn": "Machine and play improvements",
+    "changes": [
+      "优化机台细节，让整体衔接更加自然。",
+      "调整开局画面，提升金币摆放的自然感。",
+      "改善金币运动与整体游玩体验。"
+    ],
+    "changesEn": [
+      "Refined machine details for a more cohesive look.",
+      "Refreshed the starting scene for a more natural coin layout.",
+      "Improved coin movement and the overall play experience."
+    ]
+  },
+  {
+    "version": "0.5.4-preview.2",
+    "updatedAt": "2026-10-29T12:10:54+08:00",
+    "title": "机台细节优化试玩",
+    "titleEn": "Machine details preview",
+    "changes": [
+      "改善机台材质、灯光与细节表现。",
+      "优化开局画面和游玩观感。"
+    ],
+    "changesEn": [
+      "Improved machine materials, lighting and visual details.",
+      "Refined the starting scene and overall presentation."
+    ]
+  },
+  {
+    "version": "0.5.3",
+    "updatedAt": "2026-10-29T03:31:20+08:00",
+    "title": "机台视觉升级",
+    "titleEn": "Machine visual improvements",
+    "changes": [
+      "更新机台外观，提升整体质感。",
+      "改善金币运动的观感和场景细节。"
+    ],
+    "changesEn": [
+      "Refreshed the machine for a more polished look.",
+      "Improved coin movement visuals and scene details."
+    ]
+  },
+  {
+    "version": "0.5.2",
+    "updatedAt": "2026-10-28T21:56:54+08:00",
+    "title": "画面与语言体验",
+    "titleEn": "Visuals and language options",
+    "changes": [
+      "改善图案和界面细节。",
+      "增加语言选项，优化游玩体验。"
+    ],
+    "changesEn": [
+      "Refined artwork and interface details.",
+      "Added language options and improved the play experience."
+    ]
+  },
+  {
+    "version": "0.5.1",
+    "updatedAt": "2026-10-27T18:28:24+08:00",
+    "title": "菜单与界面优化",
+    "changes": [
+      "优化菜单操作和界面排版。",
+      "改善手机上的显示效果。"
+    ],
+    "titleEn": "Menu and interface improvements",
+    "changesEn": [
+      "Improved menu navigation and interface layout.",
+      "Refined the display on phones."
+    ]
+  },
+  {
+    "version": "0.5.0-physx.3",
+    "updatedAt": "2026-10-27T16:20:22+08:00",
+    "title": "启动兼容性优化",
+    "changes": [
+      "改善浏览器启动兼容性。",
+      "优化加载提示和异常提示。"
+    ],
+    "titleEn": "Startup compatibility improvements",
+    "changesEn": [
+      "Improved browser startup compatibility.",
+      "Refined loading and error messages."
+    ]
+  },
+  {
+    "version": "0.5.0-physx.2",
+    "updatedAt": "2026-10-27T13:55:58+08:00",
+    "title": "开局画面与流畅体验",
+    "changes": [
+      "丰富开局画面，改善金币摆放效果。",
+      "增加画质选项，提升不同设备上的游玩体验。"
+    ],
+    "titleEn": "Starting scene and smoother play",
+    "changesEn": [
+      "Refreshed the starting scene and coin presentation.",
+      "Added graphics options for a better experience across devices."
+    ]
+  },
+  {
+    "version": "0.5.0-physx.1",
+    "updatedAt": "2026-10-27T12:36:54+08:00",
+    "title": "金币运动体验试玩",
+    "changes": [
+      "改善金币运动与堆叠的自然感。",
+      "优化整体运行流畅度。"
+    ],
+    "titleEn": "Coin movement preview",
+    "changesEn": [
+      "Improved the natural feel of coin movement and stacking.",
+      "Improved overall performance."
+    ]
+  },
+  {
+    "version": "0.4.17",
+    "updatedAt": "2026-10-27T12:30:53+08:00",
+    "title": "图标与手机体验",
+    "changes": [
+      "更新游戏图标，优化手机画面。",
+      "改善声音提示与浏览器适配。"
+    ],
+    "titleEn": "Icon and phone experience",
+    "changesEn": [
+      "Updated the game icon and refined phone visuals.",
+      "Improved audio prompts and browser compatibility."
+    ]
+  },
+  {
+    "version": "0.4.16",
+    "updatedAt": "2026-10-27T03:08:30+08:00",
+    "title": "金币表现优化",
+    "changes": [
+      "改善金币运动与堆叠的表现。",
+      "提升整体游玩体验。"
+    ],
+    "titleEn": "Coin presentation improvements",
+    "changesEn": [
+      "Refined coin movement and stacking visuals.",
+      "Improved the overall play experience."
+    ]
+  },
+  {
+    "version": "0.4.15",
+    "updatedAt": "2026-10-27T01:35:11+08:00",
+    "title": "加载与运行优化",
+    "changes": [
+      "缩短进入游戏的等待时间。",
+      "改善画面呈现与运行稳定性。"
+    ],
+    "titleEn": "Loading and performance improvements",
+    "changesEn": [
+      "Reduced the wait before entering the game.",
+      "Improved visual presentation and runtime stability."
+    ]
+  },
+  {
+    "version": "0.4.14",
+    "updatedAt": "2026-10-27T00:45:36+08:00",
+    "title": "画面与音效优化",
+    "changes": [
+      "改善金币、机台和界面的视觉细节。",
+      "丰富互动音效，提升游玩氛围。"
+    ],
+    "titleEn": "Visual and audio improvements",
+    "changesEn": [
+      "Refined coin, machine and interface visuals.",
+      "Enhanced interaction sounds and the arcade atmosphere."
+    ]
+  },
+  {
+    "version": "0.4.13",
+    "updatedAt": "2026-10-26T23:04:14+08:00",
+    "title": "流畅度与操作优化",
+    "changes": [
+      "提升运行流畅度。",
+      "改善暂停操作和多设备适配。"
+    ],
+    "titleEn": "Performance and control improvements",
+    "changesEn": [
+      "Improved performance.",
+      "Refined pause controls and device compatibility."
+    ]
+  },
+  {
+    "version": "0.4.12",
+    "updatedAt": "2026-10-26T22:43:24+08:00",
+    "title": "奖励表现升级",
+    "changes": [
+      "丰富奖励画面与互动反馈。",
+      "优化整体游玩体验。"
+    ],
+    "titleEn": "Reward presentation improvements",
+    "changesEn": [
+      "Enhanced reward visuals and interaction feedback.",
+      "Improved the overall play experience."
+    ]
+  },
+  {
+    "version": "0.4.11",
+    "updatedAt": "2026-10-26T22:18:55+08:00",
+    "title": "多设备体验优化",
+    "changes": [
+      "改善不同设备上的画面和操作体验。",
+      "优化菜单与声音设置。"
+    ],
+    "titleEn": "Cross-device experience improvements",
+    "changesEn": [
+      "Improved visuals and controls across devices.",
+      "Refined menus and audio settings."
+    ]
+  },
+  {
+    "version": "0.4.10",
+    "updatedAt": "2026-10-26T01:53:49+08:00",
+    "title": "互动反馈优化",
+    "changes": [
+      "修复部分互动反馈异常。",
+      "提升连续游玩的稳定性。"
+    ],
+    "titleEn": "Interaction feedback improvements",
+    "changesEn": [
+      "Fixed occasional interaction feedback issues.",
+      "Improved stability during extended play."
+    ]
+  },
+  {
+    "version": "0.4.9",
+    "updatedAt": "2026-10-26T01:36:25+08:00",
+    "title": "金币与场景优化",
+    "changes": [
+      "改善金币表现和场景细节。",
+      "优化游玩反馈。"
+    ],
+    "titleEn": "Coin and scene improvements",
+    "changesEn": [
+      "Refined coin visuals and scene details.",
+      "Improved play feedback."
+    ]
+  },
+  {
+    "version": "0.4.8",
+    "updatedAt": "2026-10-26T00:58:31+08:00",
+    "title": "声音与画面优化",
+    "changes": [
+      "优化声音控制体验。",
+      "改善画面清晰度和窗口适配。"
+    ],
+    "titleEn": "Audio and visual improvements",
+    "changesEn": [
+      "Refined audio controls.",
+      "Improved visual clarity and window resizing."
+    ]
+  }
+]

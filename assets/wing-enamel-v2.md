@@ -1,0 +1,9 @@
+# 铁路珐琅侧翼材质 v2：辅助层级
+
+通过内置 imagegen 编辑 v1，保持真实珐琅与压纹细节，移除大面积亮金轮章、星章、粗铜条，改为红底暗压轮纹与细古铜线。图案覆盖保留，明暗对比和金色占比下降，让标题、转盘和金币保持视觉中心。PNG 724×2172；WebP 512×2048，质量 92。
+
+设计原图和 v1 保存在本地设计归档。正式运行使用 v2；颜色、高度、粗糙度和金属度映射方式与 v1 一致，红色压纹也加入细浅高度变化。结构与灯珠由实际 3D 模型提供。
+
+## 完整编辑提示词
+
+Use case: precise-object-edit. Edit target: the provided red-and-gold railway side-wing texture. Preserve its tall rectangular format, ruby enamel color family, photorealistic enamel grain, fine machining, shallow embossed texture, and continuous edge-to-edge material. Change its VISUAL HIERARCHY so it is a quiet secondary side panel rather than a competing marquee. Replace ALL large bright gold wheels, stars, medallions and thick brass chevrons with subtle DARK RED ON RED embossed railway-wheel outlines and fine guilloche. Remove the heavy center spine and thick relief bars. Keep intricate detail over most of the surface, but 88-92% of the visible area should be rich ruby lacquer. Gold should be limited to thin, muted antique-brass pinstripes, fine engraved line accents and very small understated junction details, together at most 8-10% of the surface. Gold luminance and saturation should be roughly half that of the current texture. The red-on-red railway engraving is legible at close view, but from a distance the panel reads as textured deep-red enamel with a few elegant brass lines. The main arcade title, prize wheel, and physical coins must remain visually dominant when this is mapped onto a game cabinet. Soft even diffuse material lighting, minimal baked glare. No large centerpiece, no decorative rivet rows along the sides because the game uses actual 3D light bulbs there, no bulbs, no objects resting on the material, no new text or labels, no outer backdrop or perspective, no watermark. Keep the authentic high-end metal/enamel material quality; do not simplify this to flat vector line art or a plain solid-color panel.

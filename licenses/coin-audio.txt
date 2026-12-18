@@ -1,0 +1,25 @@
+Coin Pusher recorded contact sounds
+
+1. Coins Sound Effects Library
+Author: Little Robot Sound Factory
+Author website: https://www.littlerobotsoundfactory.com/
+Source: https://opengameart.org/content/coins-sound-effects-library
+License: Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+License URL: https://creativecommons.org/licenses/by/3.0/
+Files used: Wav/Coins_Single/Coins_Single_00.wav through Coins_Single_09.wav.
+Changes: downmixed/resampled to mono 48000 Hz, trimmed, level adjusted,
+short fades applied, assembled into coin-contacts.wav / coin-contacts.flac.
+Playback uses slight pitch and level variation. Surface assignments are
+game mixing choices; the source does not identify the recorded surfaces.
+
+2. coin sounds
+Author: syncopika
+Source: https://opengameart.org/content/coin-sounds
+Original: https://opengameart.org/sites/default/files/coinsounds011015_0.ogg
+License: CC0 1.0 Universal
+License URL: https://creativecommons.org/publicdomain/zero/1.0/
+Changes: four short excerpts (0.39-0.56, 0.90-1.08, 2.66-2.90,
+4.72-4.96 seconds), downmixed to mono, trimmed, level adjusted and faded.
+
+These sounds are independent source recordings. Cosy Coin Pusher is a
+listening reference; no assets from that game are included.

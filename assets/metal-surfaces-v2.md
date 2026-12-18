@@ -1,0 +1,7 @@
+# 金属与火车表面素材 v2
+
+使用内置 imagegen 生成，参考 `design/concept-central-jackpot-v6.png` 的红金蒸汽机车与金币风格。产物为 `metal-surfaces-v2.png`，四块区域分别是金币压纹、车厢侧板、拉丝钢板和锅炉包板；当前使用前三块。纹理映射到实时 3D 几何，硬币与列车运动由物理/轨道状态驱动。
+
+## 原始提示词
+
+Use case: product-mockup. Asset type: orthographic PBR-style game surface atlas, square 2048x2048. Reference image is style reference for the golden coin pusher machine. Generate a strict 2 by 2 grid of four isolated texture regions, each fills exactly its square quadrant, no margins or words. Top-left: a single front-facing circular arcade gold token, perfectly centered, diameter 90% of quadrant, embossed five-point star, concentric milled rims, fine edge ticks, subtle micro scratches, polished warm brass and raised relief with realistic highlights, dark brown outside circle. Top-right: a flat red enamel steam-train carriage side panel with narrow inset polished gold rectangular border, centered embossed gold five-point star, fine corner rivets, realistic glossy enamel, horizontal rectangular design within square entire tile. Bottom-left: subtle uniformly lit fine brushed stainless steel seamless surface, neutral silver gray, microscratches, no objects, no large black streaks or baked directional shadows. Bottom-right: flat red enamel locomotive boiler cladding with narrow longitudinal gold stripes, fine brass rivets and seams, matching the reference miniature detailed steam train. Keep exactly four quadrants, no labels no mockup perspective no trains or machines or extra objects. High quality physical metal surfaces, not vector illustration.

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#20120a">
+  <title>推币机 · Coin Pusher</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-v3-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-v2.png">
+  <link rel="preload" as="script" href="./game.js">
+  <link rel="preload" as="fetch" type="application/wasm" href="./physx.wasm" crossorigin>
+  <link rel="preload" as="image" href="./assets/arcade-background-v1.webp">
+  <link rel="preload" as="image" href="./assets/prize-wheel-v2.webp">
+  <link rel="preload" as="image" href="./assets/wheel-jackpot-coins-v1.webp">
+  <link rel="preload" as="image" href="./assets/railway-token-v1.webp">
+  <link rel="preload" as="image" href="./assets/jackpot-chest-v1.webp">
+  <link rel="preload" as="image" href="./assets/machine-surfaces-v1.webp">
+  <link rel="preload" as="image" href="./assets/metal-surfaces-v2.webp">
+  <link rel="preload" as="image" href="./assets/wing-enamel-v2.webp">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game" aria-label="推币机游戏" data-i18n-aria="推币机游戏" aria-busy="true" data-en-aria="Coin pusher game">
+    <aside class="runtime-stats" aria-label="运行信息" data-i18n-aria="运行信息" data-en-aria="Runtime information">
+      <div id="fps-stat" class="runtime-stat" hidden><span data-i18n="帧率" data-en="Frame rate">帧率</span><strong id="fps-value">—</strong><span id="fps-unit" class="runtime-unit">FPS</span><span id="fps-ratio" class="runtime-unit">×1</span></div>
+      <div id="coin-count-stat" class="runtime-stat" hidden><span data-i18n="场景金币" data-en="Scene coins">场景金币</span><strong id="coin-count-value">0</strong></div>
+    </aside>
+    <div class="play-layout">
+    <div id="scene" aria-label="3D 推币机台面" data-i18n-aria="3D 推币机台面" data-en-aria="3D coin pusher"></div>
+    <div id="hud">
+    <header class="topbar">
+      <div class="scoreboard">
+        <div class="stat"><span class="stat-label" id="balance-label" data-i18n="可用币" data-en="Coins">可用币</span><strong id="balance">50</strong><span class="unit" data-i18n="枚" data-en="">枚</span></div>
+        <span class="stat-divider"></span>
+        <div class="stat reward-stat"><span class="stat-label" data-i18n="累计入袋" data-en="Collected">累计入袋</span><strong id="won">0</strong><span class="unit" data-i18n="枚" data-en="">枚</span></div>
+
+      </div>
+    </header>
+    <nav class="utility-controls" aria-label="声音与暂停控制" data-i18n-aria="声音与暂停控制" data-en-aria="Sound and pause controls">
+      <div class="audio-switches">
+        <button id="music" class="audio-toggle" aria-label="音乐：开启" data-i18n-aria="音乐：开启" aria-pressed="true" data-en-aria="Music: On"><span aria-hidden="true">♫</span> <span data-i18n="音乐" data-en="Music">音乐</span> <span class="toggle-state" data-i18n="开" data-en="On">开</span></button>
+        <button id="sound" class="audio-toggle" aria-label="音效：开启" data-i18n-aria="音效：开启" aria-pressed="true" data-en-aria="Sound: On"><span aria-hidden="true">◖</span> <span data-i18n="音效" data-en="Sound">音效</span> <span class="toggle-state" data-i18n="开" data-en="On">开</span></button>
+      </div>
+      <button id="pause" class="pause-button" aria-label="暂停游戏" data-i18n-aria="暂停游戏" data-en-aria="Pause game">Ⅱ <span data-i18n="暂停" data-en="Pause">暂停</span></button>
+    </nav>
+    <div class="notices">
+    <div id="spin-status" class="spin-status" role="status" aria-live="polite" hidden></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <footer class="controls">
+      <div class="key-hint" id="input-hint" data-i18n="点击或 Enter / 空格投币 · 按住连投 · Esc 暂停" data-en="Click or Enter / Space to drop · Hold to repeat · Esc to pause">点击或 Enter / 空格投币 · 按住连投 · Esc 暂停</div>
+      <div class="drop-controls"><button id="outlet-toggle" class="outlet-toggle" aria-pressed="false" aria-label="暂停出币口左右摆动" data-i18n-aria="暂停出币口左右摆动" data-en-aria="Pause outlet swing"><span class="outlet-action"><span id="outlet-icon" aria-hidden="true">Ⅱ</span><span id="outlet-title" data-i18n="暂停摆动" data-en="Pause swing">暂停摆动</span></span><span id="outlet-state" class="outlet-state" data-i18n="左右摆动中" data-en="Swinging">左右摆动中</span></button><button id="drop" class="drop-button"><span class="coin-icon" aria-hidden="true">◈</span><span><span id="drop-title" data-i18n="投入一枚" data-en="Drop a coin">投入一枚</span><span class="drop-sub" data-i18n="按住连投 · 松开停止" data-en="Hold to repeat · Release to stop">按住连投 · 松开停止</span></span><span class="button-key">↵</span></button></div>
+      <button class="fullscreen" id="fullscreen" aria-label="切换全屏" data-i18n-aria="切换全屏" data-en-aria="Toggle fullscreen">⛶ <span data-i18n="全屏游玩" data-en="Fullscreen">全屏游玩</span></button>
+      <button id="version-button" class="version-button" aria-label="查看版本信息" data-i18n-aria="查看版本信息" data-en-aria="View release notes"></button>
+    </footer>
+    <section class="overlay" id="menu" role="dialog" aria-modal="true" aria-labelledby="menu-title" hidden>
+      <div class="menu-card" tabindex="-1"><h2 id="menu-title" data-i18n="休息一下" data-en="Paused">休息一下</h2><p id="menu-description" data-i18n="硬币会在这里等你。" data-en="Your coins will be waiting.">硬币会在这里等你。</p><p id="settings-save-status" role="status" aria-live="polite" hidden></p><div id="version-content" class="version-content" tabindex="0" aria-label="版本升级内容" data-i18n-aria="版本升级内容" hidden data-en-aria="Release notes"></div><div class="menu-actions" id="menu-actions"></div><span class="menu-hint" id="menu-hint" data-i18n="↑ ↓ 选择 · Enter 确认 · Esc 返回" data-en="↑ ↓ to select · Enter to confirm · Esc to go back">↑ ↓ 选择 · Enter 确认 · Esc 返回</span></div>
+    </section>
+    <pre id="diagnostics" hidden aria-label="运行诊断" data-i18n-aria="运行诊断" data-en-aria="Diagnostics"></pre>
+    </div>
+    </div>
+    <div class="loading" id="loading" role="status" aria-live="polite"><span class="loading-coin" aria-hidden="true">◈</span><strong data-i18n="金币专列即将发车" data-en="All aboard the coin express">金币专列即将发车</strong><p id="loading-message" data-i18n="正在整理硬币…" data-en="Arranging coins…">正在整理硬币…</p><progress id="loading-progress" max="7" value="0" aria-label="机台素材加载进度" data-i18n-aria="机台素材加载进度" data-en-aria="Loading game assets"></progress></div>
+    <section class="error" id="error" role="alert" hidden><h2 data-i18n="游戏暂时无法运行" data-en="Unable to start the game">游戏暂时无法运行</h2><p id="error-message"></p><button onclick="location.reload()" data-i18n="重新加载" data-en="Reload">重新加载</button></section>
+    <section class="overlay migrate-overlay" id="legacy-domain-modal" role="dialog" aria-modal="true" aria-labelledby="migrate-title" aria-describedby="migrate-description" hidden>
+      <div class="menu-card migrate-card" tabindex="-1">
+        <div class="migrate-badge"><span aria-hidden="true">◈</span> <span data-i18n="新地址提醒" data-en="New address">新地址提醒</span></div>
+        <h2 id="migrate-title" data-i18n="站点已迁至新地址" data-en="Moved to a New Address">站点已迁至新地址</h2>
+        <p id="migrate-description" data-i18n="当前是旧版入口，加载可能较慢。建议前往新地址 tuibiji.craster.top，体验更流畅。" data-en="You're visiting the legacy address, which may load slowly. Switch to tuibiji.craster.top for a faster experience.">当前是旧版入口，加载可能较慢。建议前往新地址 tuibiji.craster.top，体验更流畅。</p>
+        <div class="migrate-domain-pill" aria-label="新访问地址"><span>https://tuibiji.craster.top</span></div>
+        <div class="migrate-countdown-block">
+          <div class="migrate-progress-track" aria-hidden="true"><span class="migrate-progress-fill" id="migrate-progress-fill"></span></div>
+          <span class="migrate-countdown-note" id="migrate-countdown-note">8 秒后自动前往新地址</span>
+        </div>
+        <div class="migrate-actions">
+          <button type="button" id="migrate-cancel" class="migrate-cancel" data-i18n="取消" data-en="Cancel">取消</button>
+          <button type="button" id="migrate-confirm" class="migrate-confirm">立即跳转 (8s)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script id="startup-check">
+    (function () {
+      // 此入口使用旧浏览器也能解析的语法，避免游戏脚本解析失败时停在加载画面。
+      // 启动前只读取已保存的语言，保持旧浏览器可解析；默认中文。
+      var english = false;
+      try { english = JSON.parse(localStorage.getItem('coin-pusher.settings.v1') || '{}').language === 'en'; } catch (error) {}
+      if (english) {
+        document.documentElement.lang = 'en';document.title = 'Coin Pusher';
+        var translated = document.querySelectorAll('[data-en]');
+        for (var i = 0; i < translated.length; i++) translated[i].textContent = translated[i].getAttribute('data-en');
+        var named = document.querySelectorAll('[data-en-aria]');
+        for (var j = 0; j < named.length; j++) named[j].setAttribute('aria-label', named[j].getAttribute('data-en-aria'));
+      }
+      // 旧版 pages.dev 入口立即弹出迁移提示，无需等待大体积脚本和物理资源加载完成。
+      (function initLegacyMigration() {
+        var loc = typeof location !== 'undefined' ? location : null;
+        if (!loc) return;
+        var host = (loc.hostname || '').toLowerCase();
+        var isPreview = /(?:^|[?&])preview-migrate=1(?:&|$)/.test(loc.search || '');
+        var isLegacy = host === 'tuibiji.pages.dev' || host.slice(-10) === '.pages.dev';
+        var dismissed = false;
+        try { dismissed = typeof sessionStorage !== 'undefined' && sessionStorage.getItem('coin-pusher.legacy-domain-dismissed.v1') === '1'; } catch (error) {}
+        if (!isPreview && (!isLegacy || dismissed)) return;
+        var modal = document.getElementById('legacy-domain-modal');
+        var cancelBtn = document.getElementById('migrate-cancel');
+        var confirmBtn = document.getElementById('migrate-confirm');
+        var noteEl = document.getElementById('migrate-countdown-note');
+        var fillEl = document.getElementById('migrate-progress-fill');
+        if (!modal || !cancelBtn || !confirmBtn || !noteEl || !fillEl) return;
+        var total = 8;
+        var remaining = total;
+        var closed = false;
+        var timer = null;
+        var cleanedSearch = (loc.search || '').replace(/([?&])preview-migrate=1(&|$)/, function (_, prefix, suffix) { return suffix ? prefix : ''; }).replace(/\?$/, '');
+        var targetUrl = 'https://tuibiji.craster.top' + (loc.pathname || '/') + cleanedSearch + (loc.hash || '');
+        function isEn() { return document.documentElement.lang === 'en'; }
+        function render() {
+          confirmBtn.textContent = (isEn() ? 'Go Now (' : '立即跳转 (') + remaining + 's)';
+          noteEl.textContent = isEn() ? ('Redirecting automatically in ' + remaining + 's') : (remaining + ' 秒后自动前往新地址');
+          fillEl.style.transform = 'scaleX(' + Math.max(0, remaining / total) + ')';
+        }
+        function close(persist) {
+          if (closed) return;
+          closed = true;
+          if (timer !== null) { clearInterval(timer); timer = null; }
+          modal.hidden = true;
+          if (persist && !isPreview) { try { sessionStorage.setItem('coin-pusher.legacy-domain-dismissed.v1', '1'); } catch (error) {} }
+        }
+        function goNow() {
+          if (closed) return;
+          close(false);
+          loc.replace(targetUrl);
+        }
+        cancelBtn.addEventListener('click', function () { close(true); });
+        confirmBtn.addEventListener('click', goNow);
+        window.addEventListener('keydown', function (event) {
+          if (closed) return;
+          if (event.key === 'Escape' || event.key === 'BrowserBack' || event.keyCode === 4 || event.keyCode === 461) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            close(true);
+          }
+        }, true);
+        render();
+        modal.hidden = false;
+        setTimeout(function () { try { confirmBtn.focus({ preventScroll: true }); } catch (error) {} }, 0);
+        timer = setInterval(function () {
+          if (closed) return;
+          remaining -= 1;
+          if (remaining <= 0) {
+            remaining = 0;
+            render();
+            goNow();
+            return;
+          }
+          render();
+        }, 1000);
+        window.__coinPusherLegacyNotice = {
+          isOpen: function () { return !closed; },
+          cancel: function () { close(true); },
+          refresh: render
+        };
+      })();
+      var ua = navigator.userAgent;
+      var chrome = ua.match(/(?:Chrome|Chromium)\/(\d+)/);
+      var firefox = ua.match(/Firefox\/(\d+)/);
+      var safari = !/Android/.test(ua) && !chrome && !firefox && /Safari\//.test(ua) && ua.match(/Version\/(\d+)/);
+      var outdated = chrome && Number(chrome[1]) < 85 || firefox && Number(firefox[1]) < 79 || safari && Number(safari[1]) < 15;
+      function showError(message) {
+        document.getElementById('loading').hidden = true;
+        document.getElementById('game').setAttribute('aria-busy', 'false');
+        document.getElementById('error-message').textContent = message;
+        document.getElementById('error').hidden = false;
+      }
+      if (outdated || typeof WebAssembly !== 'object' || !WebAssembly) {
+        showError(english ? 'This browser is missing required features. Update it or reopen in the latest Chrome or Safari.' : '当前浏览器版本较旧或缺少游戏所需功能。请更新浏览器，或使用最新版 Chrome、Safari 后重新打开。');
+        return;
+      }
+      function loadScript(url, retry) {
+        var script = document.createElement('script');
+        script.src = url;
+        script.onerror = function () {
+          // 新建脚本节点才能重新执行加载；稳定入口由发布端转到当前脚本。
+          if (retry && /(?:^|\/)game-[\w-]+\.js(?:[?#]|$)/.test(script.src)) { loadScript('game.js', false); return; }
+          showError(english ? 'Game files could not load. Check your connection and reload.' : '游戏文件加载失败，请检查网络后重新加载。');
+        };
+        document.body.appendChild(script);
+      }
+      window.addEventListener('error', function (event) {
+        if (document.getElementById('game').getAttribute('aria-busy') === 'true' && event.filename && /(?:^|\/)game(?:-[\w-]+)?\.js(?:[?#]|$)/.test(event.filename)) {
+          showError(english ? 'The game could not start. Update your browser or try the latest Chrome or Safari.' : '游戏启动失败。请更新浏览器，或换用最新版 Chrome、Safari 后重试。');
+        }
+      });
+      loadScript('./game.js', true);
+    })();
+  </script>
+</body>
+</html>
