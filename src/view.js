@@ -4,7 +4,7 @@ import {normalMapFromHeight} from './normal-map.js';
 import {BufferGeometryUtils} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {hardwareSoftShadow,installCoinShadowProxy,createCoinShadowProxy} from './hardware-shadow.js';
 import {getLanguage} from './i18n.js';
-import {drawMagicScreen, SCREEN_SIZE} from './magic-art.js';
+import {drawMagicScreen, SCREEN_WIDTH, SCREEN_HEIGHT} from './magic-art.js';
 import {SceneAssets} from './scene-assets.js';
 import {EXPERIENCE, frontZ} from './experience.js';
 import * as THREE from 'three';
@@ -299,11 +299,11 @@ export class View {
   }
   /** 背板屏幕：3×3 九宫格画布纹理，替代原八格转盘；素材用现有 webp 与新画的魔术师头像。 */
   buildScreen() {
-    this.screen=new THREE.Group();this.screen.position.set(0,4.84,-2.97);this.screen.scale.setScalar(1.04);this.scene.add(this.screen);
-    const map=texture(()=>{},SCREEN_SIZE,SCREEN_SIZE);
+    this.screen=new THREE.Group();this.screen.position.set(0,4.2,-2.97);this.scene.add(this.screen);
+    const map=texture(()=>{},SCREEN_WIDTH,SCREEN_HEIGHT);
     this.screenMap=map;map.generateMipmaps=true;map.minFilter=THREE.LinearMipmapLinearFilter;
     this.screenImages={};
-    const face=new THREE.Mesh(new THREE.PlaneGeometry(3.49,3.49),new THREE.MeshBasicMaterial({map,transparent:true,toneMapped:false,depthWrite:false}));
+    const face=new THREE.Mesh(new THREE.PlaneGeometry(6.4,4.8),new THREE.MeshBasicMaterial({map,transparent:true,toneMapped:false,depthWrite:false}));
     face.position.z=.13;this.screen.add(face);
     // 四张现成素材照旧由 SceneAssets 并行加载；币面图来自金属图集，加载完成后补进 screenImages。
     for(const [id,url] of [['chest','./assets/jackpot-chest-v1.webp'],['token','./assets/railway-token-v1.webp'],['wheel','./assets/prize-wheel-v2.webp'],['wing','./assets/wing-enamel-v2.webp']]){

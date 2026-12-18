@@ -24,7 +24,7 @@ test('显式阴影先于全屏快清和裁剪绘制，金币扩容共享缓冲�
   calls.length=0;g.trainAngle=1.3;v.render();for(let i=0;i<4;i++){const pose=trainPose(g.trainAngle-i*CONFIG.trainSpacing);assert.deepEqual(v.cars[i].position.toArray(),[pose.x,pose.y,pose.z]);assert.equal(v.cars[i].rotation.y,pose.yaw);}
   const matrix=new THREE.Matrix4();v.trainWheelBatches[0].getMatrixAt(0,matrix);const wheel=v.trainWheels[0];const expected=wheel.matrixWorld.clone();if(wheel.position.z<0)expected.multiply(v.reverseWheelMatrix);assert.deepEqual(matrix.elements,Array.from(new Float32Array(expected.elements)));
   // 背板改为 3×3 画布屏幕：纹理尺寸固定 512，透明底板不写深度。
-  assert.equal(v.screenMap?.image?.width,512);assert.equal(v.screen.children[0].material.depthWrite,false);
+  assert.equal(v.screenMap?.image?.width,1024);assert.equal(v.screenMap?.image?.height,768);assert.equal(v.screen.children[0].material.depthWrite,false);
  }finally{f.close();}
 });
 

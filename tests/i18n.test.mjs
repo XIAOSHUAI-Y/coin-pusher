@@ -38,7 +38,7 @@ test('九宫格屏幕画布复用现有素材，奖池、基础分与结果提�
   const grid=['coin','coin','coin','chest','token','wheel','wing','coin','token'];
   const screen={grid,bases:{coin:3,chest:8,token:5,wheel:10,wing:4},pools:{jp1:500,jp2:1000,jp3:2000,all:3000},
     result:{all:false,jp:[],mini:null,lines:[{type:'row',index:0,symbol:'coin',multiplier:1,points:3}],points:3,jpPoints:0,allPoints:0,payout:3,poolsWon:[],at:1},bonus:null,inserted:0};
-  drawMagicScreen({width:512,height:512,getContext:()=>ctx},{screen,job:null,time:0,images});
+  drawMagicScreen({width:1024,height:768,getContext:()=>ctx},{screen,job:null,time:0,images});
   // 九格全部为带图符号 + 底栏五个基础分图标
   assert.equal(calls.filter(([key])=>key==='drawImage').length,14);
   const texts=calls.filter(([key])=>key==='fillText').map(([,args])=>args[0]);
